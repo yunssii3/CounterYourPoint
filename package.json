@@ -1,0 +1,16 @@
+{
+  "name": "counterpoint",
+  "version": "0.1.0",
+  "description": "1v1 text debate with strangers. Pairs opposite sides on trending topics, similar topics on open chat.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

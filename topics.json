@@ -1,0 +1,27 @@
+[
+  {
+    "id": "dem-rep",
+    "title": "Democrats vs Republicans",
+    "sides": ["Democrat", "Republican"]
+  },
+  {
+    "id": "pineapple",
+    "title": "Pineapple on pizza",
+    "sides": ["Belongs on pizza", "Never on pizza"]
+  },
+  {
+    "id": "college",
+    "title": "Is college worth it?",
+    "sides": ["Worth it", "Not worth it"]
+  },
+  {
+    "id": "remote-work",
+    "title": "Remote work vs office",
+    "sides": ["Remote", "Office"]
+  },
+  {
+    "id": "social-media-age",
+    "title": "Social media should be banned for under 16s",
+    "sides": ["Ban it", "Don't ban it"]
+  }
+]

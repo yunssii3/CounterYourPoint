@@ -1,0 +1,17 @@
+# Words masked in chat messages (one per line, lowercase). Lines starting with # are ignored.
+# This is a starter list. Add more terms here as you see what shows up in reports.
+# Restart the server after editing.
+fuck
+fucking
+fucker
+motherfucker
+shit
+bullshit
+bitch
+asshole
+cunt
+dick
+dickhead
+bastard
+whore
+slut
