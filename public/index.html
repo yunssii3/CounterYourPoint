@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Counterpoint</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="banner" hidden>Connection lost. Reconnecting…</div>
+  <div id="toast" hidden></div>
+
+  <div id="app">
+    <header class="top">
+      <div class="brand">Counterpoint</div>
+      <div class="top-right" id="top-right" hidden>
+        <span id="online" class="online"></span>
+        <button id="btn-rename" class="link">Change name</button>
+      </div>
+    </header>
+
+    <!-- 1. Screen name -->
+    <section id="view-name" class="view">
+      <h1>Argue with a stranger.<br>Respectfully, mostly.</h1>
+      <p class="sub">Pick a screen name, pick a topic, get matched with someone on the other side.</p>
+      <form id="name-form" autocomplete="off">
+        <label for="name-input">Screen name</label>
+        <input id="name-input" maxlength="20" placeholder="e.g. SkepticalOwl" required>
+        <button class="primary" type="submit">Continue</button>
+        <p class="err" id="name-err"></p>
+      </form>
+    </section>
+
+    <!-- 2. Topics -->
+    <section id="view-topics" class="view" hidden>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="trending" role="tab">Trending</button>
+        <button class="tab" data-tab="open" role="tab">Open chat</button>
+      </div>
+
+      <div id="tab-trending">
+        <p class="hint">Tap the side you want to argue. You'll be matched with someone arguing the other side.</p>
+        <div id="trending-list"></div>
+      </div>
+
+      <div id="tab-open" hidden>
+        <p class="hint">Type anything you want to debate. You'll be matched with someone who typed the same or a similar topic. You may need to skip a few chats to find a good match.</p>
+        <form id="open-form" autocomplete="off">
+          <input id="open-input" maxlength="80" placeholder="e.g. Should zoos exist?" required>
+          <button class="primary" type="submit">Find a debate</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. Waiting -->
+    <section id="view-wait" class="view center" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="wait-text" class="wait-text"></p>
+      <button id="btn-cancel" class="ghost">Cancel</button>
+    </section>
+
+    <!-- 4. Chat -->
+    <section id="view-chat" class="view chat" hidden>
+      <div class="chat-head">
+        <div class="chat-info">
+          <div class="chat-title" id="chat-title"></div>
+          <div class="chat-meta" id="chat-meta"></div>
+        </div>
+        <div class="chat-actions">
+          <button id="btn-skip" class="ghost small">Skip</button>
+          <button id="btn-end" class="ghost small">End</button>
+          <button id="btn-report" class="ghost small danger">Report</button>
+        </div>
+      </div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="typing" class="typing" hidden></div>
+      <form id="chat-form" class="composer" autocomplete="off">
+        <input id="chat-input" maxlength="500" placeholder="Make your point…">
+        <button class="primary" type="submit">Send</button>
+      </form>
+      <div id="ended-bar" class="ended" hidden>
+        <button id="btn-back" class="ghost">Back to topics</button>
+        <button id="btn-again" class="primary">Find another</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
