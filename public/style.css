@@ -196,3 +196,31 @@ button { font: inherit; cursor: pointer; }
   h1 { font-size: 27px; }
   .chat-head { flex-direction: column; }
 }
+
+/* --- 18+ checkbox, footer, blur-on-end, legal pages --- */
+label.check {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--muted); margin: 6px 0 4px; line-height: 1.4; cursor: pointer;
+}
+label.check input[type="checkbox"] { width: 18px; height: 18px; margin: 1px 0 0; padding: 0; flex-shrink: 0; accent-color: var(--accent); }
+label.check a, .foot a, .legal a { color: var(--accent); }
+.foot { text-align: center; color: var(--muted); font-size: 12px; padding: 8px 0 14px; }
+.foot a { color: var(--muted); }
+.messages { transition: filter 0.12s ease; }
+.messages.blurred { filter: blur(9px); pointer-events: none; user-select: none; }
+
+.legal { max-width: 720px; margin: 0 auto; padding: 20px 16px 64px; line-height: 1.6; }
+.legal h1 { font-size: 30px; margin: 12px 0 2px; }
+.legal h2 { font-size: 18px; margin: 28px 0 6px; letter-spacing: -0.01em; }
+.legal .updated { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+.legal ul { padding-left: 20px; }
+.legal li { margin: 6px 0; }
+
+/* keep the header on one line on phones now that the name is longer */
+.brand, .top-right, .online, .link { white-space: nowrap; }
+.top-right { flex-shrink: 0; }
+@media (max-width: 420px) {
+  .brand { font-size: 17px; }
+  .top-right { gap: 10px; }
+  .online, .link { font-size: 12px; }
+}

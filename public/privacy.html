@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · CounterYourPoint</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="legal">
+    <p><a href="/">← Back to CounterYourPoint</a></p>
+    <h1>Privacy Notice</h1>
+    <p class="updated">Last updated December 2026</p>
+
+    <p>The short version: no accounts, and your chats are not saved.</p>
+
+    <h2>Your chats</h2>
+    <p>Messages pass through our server's memory so they can reach the other person. They are <strong>not saved</strong> to a disk or database. When a chat ends, the conversation is gone from our server and your screen blurs and clears right away.</p>
+    <p><strong>One exception: reports.</strong> If someone presses Report, the last 30 messages of that chat are saved so a person can review them, along with both screen names and the topic. If we review the report and take no action, we delete it straight away. Anything we don't get to is deleted automatically after 7 days.</p>
+
+    <h2>IP addresses</h2>
+    <p>We don't store anyone's IP address. While you are connected, the server turns your IP into a scrambled code with a secret key. The code can't be turned back into your address, and it isn't saved.</p>
+    <p>The scrambled code of a <strong>reported</strong> person is saved alongside the report, for the same period as above. If we ban someone, the code is all we keep, so we can recognize that visitor and turn them away. A ban can be removed.</p>
+
+    <h2>What else we count</h2>
+    <p>We keep running totals, like how many chats have happened and how many people are online, and a grouped list of the topics people type. None of it is linked to a person. It resets when the site restarts.</p>
+
+    <h2>Your browser</h2>
+    <p>Your screen name is saved in your own browser so it's filled in next time, and a random code, deleted when you close the tab, is used to avoid matching you with the same person twice in a row. We use no advertising, tracking or analytics cookies.</p>
+
+    <h2>Our host</h2>
+    <p>The site runs on Render, a hosting company. Render may keep its own technical logs, which can include IP addresses. We don't control those logs; see Render's privacy policy for how it handles them.</p>
+
+    <h2>What we don't do</h2>
+    <p>We don't sell or share your data, and we don't build profiles of you.</p>
+
+    <h2>Other users</h2>
+    <p>The person you chat with can screenshot or copy what you write. We can't stop that, so don't share anything you wouldn't want kept.</p>
+
+    <h2>Age</h2>
+    <p>The site is for people 18 and over. If you believe a minor is using it, please tell us.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy: <a class="contact" href="#">contact us</a></p>
+  </main>
+  <script src="config.js"></script>
+  <script>
+    document.querySelectorAll('.contact').forEach(function (a) {
+      if (window.SITE && window.SITE.email) { a.href = 'mailto:' + window.SITE.email; a.textContent = window.SITE.email; }
+    });
+  </script>
+</body>
+</html>

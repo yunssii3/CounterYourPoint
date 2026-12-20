@@ -11,6 +11,7 @@
 
   let ws = null;
   let name = '';
+  let adult = false; // set when the person ticks the 18+ box; only kept in memory
   let current = 'name';
   let topics = [];
   let lastSearch = null;
@@ -21,11 +22,13 @@
   let lastTypingSent = 0;
   let partnerName = '';
   let chatOpen = false; // true while a chat is live (input enabled)
+  let wipeToken = 0; // lets a pending "wipe" be cancelled if a new chat starts
 
   function show(v) {
     current = v;
     for (const k in views) views[k].hidden = k !== v;
     $('#top-right').hidden = v === 'name';
+    $('#foot').hidden = v === 'chat';
     if (v === 'chat') setTimeout(() => $('#chat-input').focus(), 0);
   }
 
@@ -51,7 +54,7 @@
     ws.onopen = () => {
       $('#banner').hidden = true;
       retry = 0;
-      send({ t: 'hello', cid, name });
+      send({ t: 'hello', cid, name, adult });
     };
     ws.onmessage = (e) => {
       let m;
@@ -75,7 +78,10 @@
         topics = m.topics;
         setOnline(m.online);
         if (current === 'name' || wasLive) {
-          if (wasLive) toast('Connection dropped, so your chat ended.');
+          if (wasLive) {
+            wipeChat();
+            toast('Connection dropped, so your chat ended.');
+          }
           show('topics');
         }
         renderTrending();
@@ -104,9 +110,11 @@
         onEnded(m);
         break;
       case 'error':
-        if (m.code === 'name') {
+        if (m.code === 'name' || m.code === 'adult' || m.code === 'banned') {
           wantConnected = false;
           if (ws) ws.close();
+          wipeChat();
+          $('#banner').hidden = true;
           $('#name-err').textContent = m.message;
           show('name');
         } else {
@@ -201,16 +209,22 @@
       $('#name-err').textContent = 'Name needs at least 2 characters.';
       return;
     }
+    if (!$('#adult-input').checked) {
+      $('#name-err').textContent = 'Please confirm that you are 18 or older.';
+      return;
+    }
     $('#name-err').textContent = '';
     name = v;
+    adult = true;
     localStorage.setItem('cp_name', v);
-    if (ws && ws.readyState === 1) send({ t: 'hello', cid, name });
+    if (ws && ws.readyState === 1) send({ t: 'hello', cid, name, adult });
     else connect();
   });
 
   $('#btn-rename').addEventListener('click', () => {
     if (current === 'topics') {
       $('#name-input').value = name;
+      $('#adult-input').checked = false;
       show('name');
       $('#name-input').focus();
     }
@@ -239,11 +253,20 @@
     $('#typing').hidden = true;
   }
 
+  // Remove every message from the page, right now.
+  function wipeChat() {
+    wipeToken++;
+    const box = $('#messages');
+    box.textContent = '';
+    box.classList.remove('blurred');
+    $('#chat-input').value = '';
+    hideTyping();
+  }
+
   function startChatUI(m) {
+    wipeChat();
     partnerName = m.partner;
     chatOpen = true;
-    $('#messages').textContent = '';
-    hideTyping();
     $('#chat-title').textContent = m.topic;
     const meta = $('#chat-meta');
     meta.textContent = '';
@@ -255,7 +278,6 @@
       them.appendChild(el('span', 'dot side' + (1 - m.yourSideIdx)));
       them.appendChild(document.createTextNode(`${m.partner}: ${m.theirSide}`));
       meta.appendChild(you);
-      meta.appendChild(document.createTextNode('   '));
       meta.appendChild(them);
     } else {
       meta.textContent = `Chatting with ${m.partner}`;
@@ -270,7 +292,6 @@
     $('#btn-skip').hidden = false;
     $('#btn-end').hidden = false;
     $('#btn-report').hidden = false;
-    $('#chat-input').value = '';
     show('chat');
   }
 
@@ -278,6 +299,8 @@
     chatOpen = false;
     hideTyping();
     if (m.by === 'you') {
+      // you left: the conversation is cleared from the page immediately
+      wipeChat();
       if (m.notice) toast(m.notice);
       if (!m.requeue) {
         show('topics');
@@ -286,14 +309,20 @@
       // if requeue, the server follows with 'waiting' or 'matched'
       return;
     }
-    // partner ended it: stay on the chat so the last messages can be read
-    addSys(`${m.partner || partnerName} ended the chat.`);
+    // the other person left: blur the chat at once, then clear it a moment later
+    const token = ++wipeToken;
     $('#chat-form').hidden = true;
     $('#btn-skip').hidden = true;
     $('#btn-end').hidden = true;
     $('#btn-report').hidden = true;
-    $('#ended-bar').hidden = false;
-    $('#btn-again').hidden = !lastSearch;
+    $('#messages').classList.add('blurred');
+    setTimeout(() => {
+      if (token !== wipeToken) return; // a new chat started in the meantime
+      wipeChat();
+      addSys(`${m.partner || partnerName} ended the chat. The conversation has been deleted.`);
+      $('#ended-bar').hidden = false;
+      $('#btn-again').hidden = !lastSearch;
+    }, 1200);
   }
 
   $('#chat-form').addEventListener('submit', (e) => {
@@ -316,6 +345,7 @@
     if (confirm('Report this person and end the chat? You will not be matched with them again.')) send({ t: 'report' });
   });
   $('#btn-back').addEventListener('click', () => {
+    wipeChat();
     show('topics');
     renderTrending();
   });

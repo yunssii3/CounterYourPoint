@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rules · CounterYourPoint</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="legal">
+    <p><a href="/">← Back to CounterYourPoint</a></p>
+    <h1>Community Rules</h1>
+    <p class="updated">Last updated December 2026</p>
+
+    <p>CounterYourPoint is for arguing about ideas with strangers. Disagreeing hard is the point. Attacking the person is not.</p>
+
+    <h2>Who can use it</h2>
+    <p>You must be 18 or older. If you think someone on the site is under 18, use the Report button.</p>
+
+    <h2>Not allowed</h2>
+    <ul>
+      <li><strong>Harassment and threats.</strong> No bullying, stalking, intimidation, or threats of any kind.</li>
+      <li><strong>Hate.</strong> No slurs or abuse aimed at someone for who they are (race, religion, gender, sexuality, disability, nationality and so on).</li>
+      <li><strong>Sexual content.</strong> Nothing sexual, and absolutely nothing sexual involving anyone under 18. This leads to a permanent ban.</li>
+      <li><strong>Personal information.</strong> Don't ask for or share real names, addresses, phone numbers, social media accounts or anything that could identify you or anyone else.</li>
+      <li><strong>Spam and scams.</strong> No ads, links, begging, or trying to move the chat somewhere else.</li>
+      <li><strong>Illegal activity,</strong> or encouraging violence or self-harm.</li>
+      <li><strong>Pretending to be someone else,</strong> including staff.</li>
+    </ul>
+
+    <h2>What to do if someone breaks them</h2>
+    <p>Press <strong>Skip</strong> to leave at any time, no explanation needed. Press <strong>Report</strong> to end the chat and flag the person. You won't be matched with them again, and a person will review it.</p>
+
+    <h2>What happens if you break them</h2>
+    <p>You can be banned from the site.</p>
+
+    <h2>In an emergency</h2>
+    <p>This site is not an emergency service and nobody here is monitoring chats live. If you or someone else is in danger, contact your local emergency number. In the US you can call or text 988 for the Suicide &amp; Crisis Lifeline.</p>
+
+    <h2>Contact</h2>
+    <p>Questions or concerns: <a class="contact" href="#">contact us</a></p>
+  </main>
+  <script src="config.js"></script>
+  <script>
+    document.querySelectorAll('.contact').forEach(function (a) {
+      if (window.SITE && window.SITE.email) { a.href = 'mailto:' + window.SITE.email; a.textContent = window.SITE.email; }
+    });
+  </script>
+</body>
+</html>

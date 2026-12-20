@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Counterpoint</title>
+  <title>CounterYourPoint</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
 
   <div id="app">
     <header class="top">
-      <div class="brand">Counterpoint</div>
+      <div class="brand">CounterYourPoint</div>
       <div class="top-right" id="top-right" hidden>
         <span id="online" class="online"></span>
         <button id="btn-rename" class="link">Change name</button>
@@ -26,6 +26,13 @@
       <form id="name-form" autocomplete="off">
         <label for="name-input">Screen name</label>
         <input id="name-input" maxlength="20" placeholder="e.g. SkepticalOwl" required>
+        <label class="check" for="adult-input">
+          <input id="adult-input" type="checkbox" required>
+          <span>I am 18 or older, and I agree to the
+            <a href="/rules.html" target="_blank" rel="noopener">Rules</a>,
+            <a href="/terms.html" target="_blank" rel="noopener">Terms</a> and
+            <a href="/privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.</span>
+        </label>
         <button class="primary" type="submit">Continue</button>
         <p class="err" id="name-err"></p>
       </form>
@@ -83,6 +90,12 @@
         <button id="btn-again" class="primary">Find another</button>
       </div>
     </section>
+
+    <footer id="foot" class="foot">
+      <a href="/rules.html" target="_blank" rel="noopener">Rules</a> ·
+      <a href="/terms.html" target="_blank" rel="noopener">Terms</a> ·
+      <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a>
+    </footer>
   </div>
 
   <script src="app.js"></script>

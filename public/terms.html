@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms · CounterYourPoint</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="legal">
+    <p><a href="/">← Back to CounterYourPoint</a></p>
+    <h1>Terms of Use</h1>
+    <p class="updated">Last updated December 2026</p>
+
+    <p>By using CounterYourPoint you agree to these terms. If you don't agree, please don't use the site.</p>
+
+    <h2>1. Who can use it</h2>
+    <p>You must be at least 18 years old. By ticking the box on the start page you confirm that you are.</p>
+
+    <h2>2. The rules</h2>
+    <p>You agree to follow the <a href="/rules.html">Community Rules</a>. We may end a chat, remove access, or ban a visitor at any time, for any reason, including to protect other people.</p>
+
+    <h2>3. What you write</h2>
+    <p>You are responsible for what you write. The site passes your messages to the person you are matched with, and nothing more; see the <a href="/privacy.html">Privacy Notice</a> for what is and isn't kept. Other users are strangers. We don't know who they are, and we can't promise what they will say or that they will behave. Don't rely on anything a stranger tells you, and don't share personal information.</p>
+    <p>Other users can screenshot, copy or record what you write, and we can't prevent that.</p>
+
+    <h2>4. The site is provided as it is</h2>
+    <p>CounterYourPoint is a free project run by an individual. It is provided "as is" and "as available", without promises that it will always work, be secure, be error-free, or stay online. We may change or shut it down at any time.</p>
+
+    <h2>5. Limits on responsibility</h2>
+    <p>To the fullest extent the law allows, we are not responsible for what other users say or do, or for any loss or harm that comes from using the site. Nothing in these terms limits any right you have that can't legally be limited.</p>
+
+    <h2>6. Changes</h2>
+    <p>We may update these terms. The date at the top shows when they last changed. Using the site after a change means you accept the new version.</p>
+
+    <h2>7. Contact</h2>
+    <p><a class="contact" href="#">contact us</a></p>
+  </main>
+  <script src="config.js"></script>
+  <script>
+    document.querySelectorAll('.contact').forEach(function (a) {
+      if (window.SITE && window.SITE.email) { a.href = 'mailto:' + window.SITE.email; a.textContent = window.SITE.email; }
+    });
+  </script>
+</body>
+</html>
