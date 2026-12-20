@@ -1,5 +1,5 @@
 {
-  "name": "counterpoint",
+  "name": "counteryourpoint",
   "version": "0.1.0",
   "description": "1v1 text debate with strangers. Pairs opposite sides on trending topics, similar topics on open chat.",
   "main": "server.js",
